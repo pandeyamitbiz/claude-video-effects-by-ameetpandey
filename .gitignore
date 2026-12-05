@@ -1,0 +1,5 @@
+claude-video-effects-main/
+out/
+__pycache__/
+*.pyc
+samples/
