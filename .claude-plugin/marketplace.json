@@ -1,0 +1,18 @@
+{
+  "name": "ameetbuilds",
+  "owner": {
+    "name": "Ameet Pandey",
+    "url": "https://ameetpandey.com"
+  },
+  "metadata": {
+    "description": "Claude skills by ameetbuilds (Ameet Pandey): original video effects for talking-head reels."
+  },
+  "plugins": [
+    {
+      "name": "ameetfx",
+      "source": "./",
+      "description": "94 original video effects for vertical talking-head reels, by ameetbuilds",
+      "version": "1.0.0"
+    }
+  ]
+}

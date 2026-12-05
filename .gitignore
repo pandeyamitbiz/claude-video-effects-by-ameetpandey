@@ -1,7 +1,6 @@
-claude-video-effects-main/
 out/
+samples/
+dist/
+dist_public/
 __pycache__/
 *.pyc
-samples/
-dist_public/
-models/*.onnx

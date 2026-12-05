@@ -1,6 +1,6 @@
 ---
 name: ameetfx
-description: ameetbuilds video effects for vertical talking-head reels (94 effects). Use when the user uploads or points to a video and asks for effects, or types effect commands like "/zoom 0:02 /word-behind 0:03-0:05 SHIP /signoff end". Covers punch-ins, colour looks, text behind the speaker, sticker cut-outs, spotlight, captions, lower-thirds, counters, charts, checklists, comment/follow/notification overlays, confetti, glitch/flash/whip/zoom transitions and the @ameetbuilds sign-off, plus chrome 3D words, LED signs, globes, paper worlds, room swaps, bento stats and more. Also for "ameetfx", "add effects", "make it pop".
+description: ameetbuilds video effects for talking-head reels (94 effects). Use when the user gives a video and asks for effects, or types commands like "/zoom 0:02 /word-behind 0:03 SHIP".
 ---
 
 # ameetfx by ameetbuilds

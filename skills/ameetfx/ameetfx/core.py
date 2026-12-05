@@ -236,8 +236,9 @@ def probe(path):
     """(width, height, fps, duration) via OpenCV, so ffprobe is not needed."""
     cap = cv2.VideoCapture(path)
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0; n = cap.get(cv2.CAP_PROP_FRAME_COUNT); cap.release()
+    fps = cap.get(cv2.CAP_PROP_FPS); n = cap.get(cv2.CAP_PROP_FRAME_COUNT); cap.release()
     if not W: raise SystemExit(f"cannot read video: {path}")
+    if not fps or fps <= 0 or fps > 240: fps = 30.0
     return W, H, fps, (n / fps if n > 0 else 0.0)
 
 @dataclass
@@ -263,19 +264,22 @@ def render(src, dst, jobs: list[Job], width=None, t0=0.0, t1=None, fps=None, crf
                             "-i", src, "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "medium",
                             "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                             "-shortest", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
-    state: dict = {}
+    states = [dict() for _ in jobs]  # one cache per job, so two uses of an effect never share images or text
     for i in range(n):
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3: break
         img = np.frombuffer(buf, np.uint8).reshape(H, W, 3).copy()
         t = t0 + i / fps
-        ctx = {"W": W, "H": H, "fps": fps, "src": img, "time": t, "_matte": None, "state": state, "path": src}
-        for j in jobs:
+        ctx = {"W": W, "H": H, "fps": fps, "src": img, "time": t, "_matte": None, "state": None, "path": src}
+        for j, st in zip(jobs, states):
             if j.start <= t < j.start + j.dur:
+                ctx["state"] = st
                 img = REGISTRY[j.name].fn(img, t - j.start, j.dur, j.opts, ctx)
         enc.stdin.write(np.ascontiguousarray(img, np.uint8).tobytes())
         if log and i % int(fps * 2) == 0: log(f"  {t:5.1f}s / {t1:.1f}s")
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.wait()
+    if enc.returncode != 0 or not os.path.exists(dst):
+        raise SystemExit(f"ffmpeg failed to write {dst} (exit {enc.returncode})")
     return dst
 
 def matte_of(ctx):

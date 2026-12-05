@@ -127,7 +127,8 @@ def _app_tile(kind, col, s):
         "count (default 6), size (default 1)", 3.0)
 def app_pop(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx); st = ctx["state"]; n = int(f(o, "count", 6))
-    if "ap" not in st:
+    if st.get("ap_key") != (n, o.get("size")):
+        st["ap_key"] = (n, o.get("size"))
         pal = [(255, 59, 48), (225, 48, 108), (0, 122, 255), (52, 199, 89), (255, 149, 0), (88, 86, 214), BRAND["volt"], (20, 20, 24)]
         s = int(150 * u * f(o, "size", 1.0))
         st["ap"] = [_app_tile(_GLYPHS[i % len(_GLYPHS)], pal[i % len(pal)], s) for i in range(n)]
@@ -149,7 +150,7 @@ def app_pop(img, t, d, o, ctx):
 def timeline_panel(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx); st = ctx["state"]
     cw, ch = int(W * 0.9), int(330 * u)
-    if st.get("tp_key") != W:
+    if st.get("tp_key") != (W, o.get("text")):
         card = blank(cw, ch); im, dr = draw_on(card)
         dr.rounded_rectangle([0, 0, cw - 1, ch - 1], radius=int(24 * u), fill=(22, 22, 28, 238))
         dr.text((int(24 * u), int(18 * u)), o.get("text", "MY EDIT"), font=font("mono", int(26 * u)), fill=(200, 200, 210, 255))
@@ -170,7 +171,7 @@ def timeline_panel(img, t, d, o, ctx):
                 else:
                     dr.rounded_rectangle([x, y, x + w - 6 * u, y + 42 * u], radius=int(8 * u), fill=cols[tr] + (255,))
                 x += w + rng.uniform(0, 30) * u
-        st["tp_key"] = W; st["tp"] = np.array(im); st["tp_x"] = (x0, x1)
+        st["tp_key"] = (W, o.get("text")); st["tp"] = np.array(im); st["tp_x"] = (x0, x1)
     card = st["tp"].copy(); x0, x1 = st["tp_x"]
     px = int(x0 + (x1 - x0) * ((t / d * 1.1) % 1))
     cv2.line(card, (px, int(56 * u)), (px, ch - int(16 * u)), (255, 70, 70, 255), max(2, int(4 * u)), cv2.LINE_AA)
@@ -290,17 +291,17 @@ def word_tunnel(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx)
     words = o.get("text", "IDEA|SCRIPT|SHOOT|EDIT|POST|REPEAT").split("|"); col = hexcol(o.get("color"), (255, 255, 255))
     cx, cy, _ = _head(ctx); k = env(t, d, 0.2, 0.3)
-    room = (img.astype(np.float32) * (1 - 0.5 * k)).astype(np.uint8)
+    room = (img.astype(np.float32) * (1 - 0.7 * k)).astype(np.uint8)
     lay = blank(W, H); per = 0.35; rng = random.Random(6)
     angles = [rng.uniform(0, 2 * math.pi) for _ in range(40)]
     for i in range(40):
         life = (t - i * per * 0.5) / 1.6
         if not 0 < life < 1: continue
         z = life ** 2; s = 0.15 + 2.2 * z
-        x = cx + math.cos(angles[i]) * W * 0.6 * z; y = cy + math.sin(angles[i]) * H * 0.4 * z
+        x = cx + math.cos(angles[i]) * W * 0.55 * z; y = cy + abs(math.sin(angles[i])) * H * 0.35 * z * (1 if i % 2 else -0.4)
         word = words[i % len(words)]
-        tx = text_rgba(word, "display", int(120 * u), col)
-        over_center(lay, rgba_transform(tx, s), x, y, min(1.0, life * 4) * (1 - life) * 1.6)
+        tx = text_rgba(word, "display", int(110 * u), col, stroke=int(4 * u), stroke_color=(0, 0, 0))
+        over_center(lay, rgba_transform(tx, s), x, y, min(1.0, min(1.0, life * 5), (1 - life) * 3))
     out = over(room, lay, 0, 0, k)
     m = person(ctx)[..., None]
     return (img * m + out * (1 - m)).astype(np.uint8)
@@ -311,7 +312,7 @@ def word_tunnel(img, t, d, o, ctx):
         "image (file path), color (backdrop hex if no image), blur (default 0)", 3.0)
 def room_swap(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx); st = ctx["state"]
-    if st.get("rs_key") != W:
+    if st.get("rs_key") != (W, o.get("image"), o.get("color"), o.get("blur")):
         bg = None; p = o.get("image")
         if p and os.path.exists(p):
             im_ = cv2.imread(p)
@@ -325,7 +326,7 @@ def room_swap(img, t, d, o, ctx):
             r = np.sqrt(((xx - W * 0.5) / W) ** 2 + ((yy - H * 0.35) / H) ** 2)
             bg = c * (1.6 - 1.4 * np.clip(r, 0, 1))[..., None]
         if f(o, "blur", 0) > 0: bg = cv2.GaussianBlur(bg, (0, 0), f(o, "blur", 0) * u)
-        st["rs"] = np.clip(bg, 0, 255); st["rs_key"] = W
+        st["rs"] = np.clip(bg, 0, 255); st["rs_key"] = (W, o.get("image"), o.get("color"), o.get("blur"))
     m = clean_matte(person(ctx), ctx)[..., None]
     k = ease_in_out(t / 0.5) * (1 - ease_in_out((t - (d - 0.4)) / 0.4))
     wipe = np.zeros((H, W, 1), np.float32); wipe[:, :int(W * k)] = 1
@@ -353,13 +354,13 @@ def _web_page(w, h, rng):
         "images (folder of screenshots, optional), speed (default 1)", 3.0)
 def page_fly(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx); st = ctx["state"]
-    if st.get("pf_key") != W:
+    if st.get("pf_key") != (W, o.get("images")):
         rng = random.Random(3); pw, ph = 420, 300; cols, rows = 3, 8
         tex = np.zeros((rows * (ph + 30), cols * (pw + 30), 4), np.uint8)
         pages = _cards(o, ctx, cols * rows, pw, ph) if o.get("images") else [_web_page(pw, ph, rng) for _ in range(cols * rows)]
         for i, pg in enumerate(pages):
             r, c = divmod(i, cols); over(tex, pg, 15 + c * (pw + 30), 15 + r * (ph + 30))
-        st["pf"] = np.concatenate([tex, tex], 0); st["pf_key"] = W; st["pf_h"] = tex.shape[0]
+        st["pf"] = np.concatenate([tex, tex], 0); st["pf_key"] = (W, o.get("images")); st["pf_h"] = tex.shape[0]
     tex = st["pf"]; th = st["pf_h"]; tw = tex.shape[1]
     off = int((t * 260 * f(o, "speed", 1.0)) % th)
     win = tex[th - off: 2 * th - off][:int(th * 0.6)] if off else tex[:int(th * 0.6)]
@@ -561,7 +562,7 @@ def _frost(out, x0, y0, w, h, r, u, a):
     xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
     if xa >= xb or ya >= yb: return
     reg = out[ya:yb, xa:xb]
-    fr = cv2.GaussianBlur(reg, (0, 0), 20 * u).astype(np.float32) * 0.7 + 255 * 0.3
+    fr = cv2.GaussianBlur(reg, (0, 0), 20 * u).astype(np.float32) * 0.35 + 255 * 0.65
     mk = blank(xb - xa, yb - ya); im, dr = draw_on(mk)
     dr.rounded_rectangle([0, 0, mk.shape[1] - 1, mk.shape[0] - 1], radius=r, fill=(255, 255, 255, 255))
     m = np.array(im)[..., 3:4].astype(np.float32) / 255 * a
@@ -604,7 +605,7 @@ def bento(img, t, d, o, ctx):
                 dr.rounded_rectangle([bx + bw * 0.15, th * 0.72 - hh, bx + bw * 0.85, th * 0.72], radius=int(8 * u),
                                      fill=(BRAND["volt"] if j == 0 else (120, 120, 135)) + (255,))
             lab = bl
-        dr.text((tw / 2, th - 36 * u), lab, font=font("bold", int(30 * u)), fill=(40, 40, 48, 255), anchor="mm")
+        dr.text((tw / 2, th - 40 * u), lab, font=font("bold", int(38 * u)), fill=(20, 20, 24, 255), anchor="mm")
         out = over(out, np.array(im), x, yy, a)
     return out
 
@@ -615,18 +616,18 @@ def bento(img, t, d, o, ctx):
 def step_dots(img, t, d, o, ctx):
     W, H, u = ctx["W"], ctx["H"], U(ctx)
     n = int(f(o, "total", 4)); cur = int(f(o, "step", 2))
-    cw = int(W * 0.7); ch = int(150 * u); card = blank(cw, ch); im, dr = draw_on(card)
+    cw = int(W * 0.9); ch = int(230 * u); card = blank(cw, ch); im, dr = draw_on(card)
     xs = [cw * (0.1 + 0.8 * i / max(1, n - 1)) for i in range(n)]; y = ch * 0.38
-    dr.line([(xs[0], y), (xs[-1], y)], fill=(255, 255, 255, 140), width=max(2, int(5 * u)))
+    dr.line([(xs[0], y), (xs[-1], y)], fill=(255, 255, 255, 140), width=max(2, int(8 * u)))
     p = ease_in_out(clamp((t - 0.2) / 0.5))
     reach = xs[max(0, cur - 2)] + (xs[cur - 1] - xs[max(0, cur - 2)]) * p
-    dr.line([(xs[0], y), (reach, y)], fill=BRAND["volt"] + (255,), width=max(2, int(7 * u)))
+    dr.line([(xs[0], y), (reach, y)], fill=BRAND["volt"] + (255,), width=max(2, int(11 * u)))
     for i, x in enumerate(xs):
-        active = i + 1 < cur or (i + 1 == cur and p > 0.95); r = int((34 if i + 1 == cur else 26) * u)
+        active = i + 1 < cur or (i + 1 == cur and p > 0.95); r = int((52 if i + 1 == cur else 40) * u)
         dr.ellipse([x - r, y - r, x + r, y + r], fill=(BRAND["volt"] if active else (40, 40, 46)) + (255,), outline=(255, 255, 255, 255), width=max(1, int(3 * u)))
-        dr.text((x, y), str(i + 1), font=font("display", int(30 * u)), fill=(BRAND["ink"] if active else (255, 255, 255)) + (255,), anchor="mm")
-    dr.text((cw / 2, ch * 0.85), o.get("text", f"STEP {cur:02d}"), font=font("mono", int(32 * u)), fill=(255, 255, 255, 255), anchor="mm",
-            stroke_width=int(3 * u), stroke_fill=(0, 0, 0, 255))
+        dr.text((x, y), str(i + 1), font=font("display", int(46 * u)), fill=(BRAND["ink"] if active else (255, 255, 255)) + (255,), anchor="mm")
+    dr.text((cw / 2, ch * 0.85), o.get("text", f"STEP {cur:02d}"), font=font("display", int(54 * u)), fill=(255, 255, 255, 255), anchor="mm",
+            stroke_width=int(5 * u), stroke_fill=(0, 0, 0, 255))
     return over_center(img.copy(), np.array(im), W / 2, f(o, "y", 0.05) * H + ch / 2, env(t, d, 0.15, 0.25))
 
 
