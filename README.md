@@ -21,6 +21,8 @@ The full list with options is in [skills/ameetfx/EFFECTS.md](skills/ameetfx/EFFE
 /plugin marketplace add pandeyamitbiz/claude-video-effects-by-ameetpandey
 /plugin install ameetfx@ameetbuilds
 ```
+Get new effects automatically: run `/plugin`, open **Marketplaces**, pick `ameetbuilds` and turn on auto-update.
+Or update by hand with `/plugin marketplace update ameetbuilds`.
 Needs Python 3.10+ and ffmpeg (or `pip install imageio-ffmpeg`).
 
 **Claude chat, Projects and Cowork**
