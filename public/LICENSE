@@ -1,4 +1,26 @@
 ameetfx video effects
 Copyright (c) 2026 Ameet Pandey (ameetbuilds). https://ameetpandey.com · https://www.instagram.com/ameetbuilds
 
-LICENSE TERMS PENDING: to be set before the public release.
+Free to use, not for commercial use.
+
+You may, free of charge:
+  - use this skill and its code to add effects to your own videos, and post those videos anywhere;
+  - read, run and change the code for your own personal use;
+  - share unchanged copies of this repository, with this notice kept.
+
+You may not, without written permission from Ameet Pandey:
+  - sell, resell, rent or sublicense this code, the skill, or a modified version of either;
+  - include it in a paid product, paid service, template pack, course or app;
+  - use it to provide editing services to clients for payment;
+  - remove or change the credits (@ameetbuilds, ameetpandey.com).
+
+When you share a modified version for free, credit "ameetfx by Ameet Pandey (ameetbuilds), ameetpandey.com".
+
+For commercial use, contact Ameet Pandey through https://ameetpandey.com.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+Bundled third-party files keep their own licenses:
+  - fonts/*.ttf (Anton, Inter, JetBrains Mono, Playfair Display): SIL Open Font License 1.1, see fonts/OFL-*.txt
+  - models/modnet.onnx (MODNet person matting, ZHKKKe): Apache License 2.0, see models/LICENSE-MODNet.txt

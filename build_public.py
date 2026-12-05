@@ -48,7 +48,7 @@ def main():
     shutil.copy(os.path.join(HERE, "public", "README.md"), dst)
     shutil.copy(os.path.join(HERE, "public", "LICENSE"), dst)
     shutil.copy(os.path.join(HERE, "public", "LICENSE"), sk)
-    meta = {"name": "ameetfx", "description": "76 video effects for talking-head reels, by ameetbuilds",
+    meta = {"name": "ameetfx", "description": "94 video effects for talking-head reels, by ameetbuilds",
             "version": "1.0.0", "author": {"name": "Ameet Pandey", "url": "https://ameetpandey.com"},
             "homepage": f"https://github.com/{a.repo}"}
     os.makedirs(os.path.join(dst, ".claude-plugin"))

@@ -91,6 +91,24 @@ Use it from Claude Code with the skill in `SKILL.md` (install: `powershell -File
 | `image-wall` | person | A grid of your covers (or brand tiles) fills the wall behind you while a counter ticks up | images (folder), count (default 12), text (label, default reels shipped), to (default 365) |
 | `tier-rank` | overlay | A tier list drops in and your pick flies into the S row | item (your pick, default AI), others (items with |), title (default TOOLS TIER LIST), y (0-1, default 0.68) |
 | `waveform` | overlay | A dark panel above your head shows your voice as bars that move with the audio | color (hex, default volt), y (0-1, default 0.1) |
+| `chrome-word` | person | A shiny chrome 3D word sits behind your head, with a light sweep across it | text (default EDIT), y (0-1, default 0.2), tint (hex, optional) |
+| `silk-ribbon` | person | A flowing silk ribbon waves across the frame behind you, twisting as it goes | color (hex, default red), y (0-1, default 0.3), width (default 1) |
+| `app-pop` | overlay | App-style icon tiles pop in around your head one by one and float gently | count (default 6), size (default 1) |
+| `timeline-panel` | overlay | A video-editor timeline panel above your head: clips on tracks, a playhead sweeping across | y (0-1, default 0.1), text (title, default MY EDIT) |
+| `paper-world` | person | Your room becomes a cut-paper world (sun, clouds, hills) and you become a paper sticker in it | outline (px at 1080, default 14) |
+| `skyline` | person | A glowing line-art city skyline draws itself in behind you while the room dims | color (hex, default white), y (0-1 ground line, default 0.42) |
+| `notebook` | overlay | A spiral notebook page slides in and your line writes itself in pen | text (lines with |), title, side (left|right|center), y (0-1 top, default 0.04) |
+| `word-tunnel` | person | Words fly out of the distance behind your head toward the camera | text (words with |), color (hex, default white) |
+| `room-swap` | person | Swap your room for another scene (an image you give, or a soft studio backdrop) with a wipe | image (file path), color (backdrop hex if no image), blur (default 0) |
+| `page-fly` | person | Website pages lie on a 3D floor and stream toward the camera behind you | images (folder of screenshots, optional), speed (default 1) |
+| `globe` | person | A dotted globe spins behind you and a glowing flight path arcs across it | color (dots hex, default light blue), y (0-1 centre, default 0.32) |
+| `ray-burst` | person | The room goes dark, golden rays burst from behind your head, a gold word shines above with sparkles | text (default 42), color (hex, default gold) |
+| `toggles` | overlay | An iPhone-style settings card flips its switches on, one row at a time | text (rows with |), ticks (effect seconds with |), y (0-1 top, default 0.05), color (on hex, default green) |
+| `led-board` | person | The lights drop and an LED dot-matrix sign types itself out behind you | text (lines with |, default NO|EDITOR), color (hex, default amber), y (0-1, default 0.16) |
+| `news-match` | person | Newspaper pages cut fast behind you while one word stays locked in a red box | text (the word, default BUILD), color (box hex, default red), y (0-1, default 0.18) |
+| `bento` | overlay | Frosted glass bento tiles land under your chin: a donut chart, a big KPI and a mini bar chart | donut (e.g. 29%::Retention), kpi (e.g. 672K::Views), bars (e.g. 197|140|124::Top reels), y (0-1, default 0.7) |
+| `step-dots` | overlay | A step tracker at the top: numbered dots joined by a line, the current step lights up | step (current, default 2), total (default 4), text (label, e.g. STEP 02), y (0-1, default 0.05) |
+| `pop-frame` | camera | Your shot shrinks into a framed window on a bright colour with twinkling stars, a label above and below | color (hex, default magenta), text (above), sub (below), scale (default 0.62) |
 
 ## Layout
 - `ameetfx/core.py` frame I/O through ffmpeg, easing, text, compositing, person matte and face

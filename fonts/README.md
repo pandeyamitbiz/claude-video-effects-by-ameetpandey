@@ -1,5 +1,5 @@
-# Fonts (optional)
+# Fonts
 
-ameetfx uses Windows system fonts by default (Segoe UI Black, Segoe UI, Consolas, Georgia).
-To use a brand font, drop the .ttf here with its license file (for example Anton-Regular.ttf + OFL.txt
-from Google Fonts). See FONT_ROLES in ameetfx/core.py for the names it looks for.
+Bundled under the SIL Open Font License 1.1 (see OFL-*.txt): Anton (display), Inter (bold, body),
+JetBrains Mono (mono), Playfair Display Italic (serif). Latin subsets. ameetfx falls back to system fonts
+for any role whose file is missing. See FONT_ROLES in ameetfx/core.py.

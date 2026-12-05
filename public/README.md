@@ -1,6 +1,6 @@
 # ameetfx: video effects skill for Claude
 
-76 original effects for vertical talking-head reels, made by **ameetbuilds**.
+94 original effects for vertical talking-head reels, made by **ameetbuilds**.
 [ameetpandey.com](https://ameetpandey.com) · [Instagram @ameetbuilds](https://www.instagram.com/ameetbuilds)
 
 ## How it works
@@ -32,4 +32,4 @@ Needs Python 3.10+ and ffmpeg (or `pip install imageio-ffmpeg`).
 - Person-aware effects (text behind you, sticker cut-out, spotlight, halo...) use a cut-out model in `skills/ameetfx/models/`.
 - Visual effects only; add music and captions in your editor.
 
-Made by Ameet Pandey (ameetbuilds). See LICENSE.
+Made by Ameet Pandey (ameetbuilds). Free to use for your own videos, not for commercial use: see LICENSE. Bundled fonts (OFL 1.1) and the MODNet cut-out model (Apache 2.0) keep their own licenses.

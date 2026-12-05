@@ -1,6 +1,6 @@
 ---
 name: ameetfx
-description: ameetbuilds video effects for vertical talking-head reels (76 effects). Use when the user uploads or points to a video and asks for effects, or types effect commands like "/zoom 0:02 /word-behind 0:03-0:05 SHIP /signoff end". Covers punch-ins, colour looks, text behind the speaker, sticker cut-outs, spotlight, captions, lower-thirds, counters, charts, checklists, comment/follow/notification overlays, confetti, glitch/flash/whip/zoom transitions and the @ameetbuilds sign-off. Also for "ameetfx", "add effects", "make it pop".
+description: ameetbuilds video effects for vertical talking-head reels (94 effects). Use when the user uploads or points to a video and asks for effects, or types effect commands like "/zoom 0:02 /word-behind 0:03-0:05 SHIP /signoff end". Covers punch-ins, colour looks, text behind the speaker, sticker cut-outs, spotlight, captions, lower-thirds, counters, charts, checklists, comment/follow/notification overlays, confetti, glitch/flash/whip/zoom transitions and the @ameetbuilds sign-off, plus chrome 3D words, LED signs, globes, paper worlds, room swaps, bento stats and more. Also for "ameetfx", "add effects", "make it pop".
 ---
 
 # ameetfx by ameetbuilds
@@ -14,7 +14,7 @@ Run from this skill's folder:
 python -c "import numpy, cv2, PIL" || pip install numpy opencv-python-headless pillow
 python -c "import shutil,sys; sys.exit(0 if shutil.which('ffmpeg') else 1)" || pip install imageio-ffmpeg
 ```
-- Person effects (text behind the speaker, sticker, spotlight, halo, confetti behind you...) need `models/modnet.onnx`.
+- Person effects (text behind the speaker, sticker, spotlight, halo, confetti behind you...) use the bundled `models/modnet.onnx`.
   Without it they fall back to a soft centre shape: tell the user once.
 - Fonts come from `fonts/` first, then system fonts.
 
