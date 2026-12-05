@@ -1,6 +1,6 @@
 # ameetfx: video effects skill for Claude
 
-94 original effects for vertical talking-head reels, made by **ameetbuilds**.
+109 original effects for vertical talking-head reels, made by **ameetbuilds**.
 [ameetpandey.com](https://ameetpandey.com) · [Instagram @ameetbuilds](https://www.instagram.com/ameetbuilds)
 
 ## How it works

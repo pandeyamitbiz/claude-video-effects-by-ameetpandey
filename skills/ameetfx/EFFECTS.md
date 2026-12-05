@@ -1,4 +1,4 @@
-# ameetfx effects (94)
+# ameetfx effects (109)
 
 Type them as `/name time text` (see SKILL.md). By ameetbuilds: ameetpandey.com.
 
@@ -17,6 +17,7 @@ Type them as `/name time text` (see SKILL.md). By ameetbuilds: ameetpandey.com.
 | `/speed-surge` | The camera surges in with radial motion blur while a speed readout ramps 1x to 4x and back | to (top speed, default 4), zoom (default 1.35) | 1.6s |
 | `/top-headline` | A headline card slides down from the top and pushes your shot into the lower part | text (lines with |), mark (words to highlight), split (card share of height, default 0.34) | 3s |
 | `/pop-frame` | Your shot shrinks into a framed window on a bright colour with twinkling stars, a label above and below | color (hex, default magenta), text (above), sub (below), scale (default 0.62) | 3s |
+| `/projector` | The room goes dark and your shot becomes a flickering projection on the wall, with a dusty light beam | scale (picture size 0-1, default 0.72) | 3s |
 
 ## Looks
 
@@ -28,6 +29,12 @@ Type them as `/name time text` (see SKILL.md). By ameetbuilds: ameetpandey.com.
 | `/duotone` | Pop-art two-colour map: shadows ink, highlights yellow (or any two colours) | dark (hex), light (hex), mix (0-1) | 2.5s |
 | `/mirror` | Left half reflects onto the right for a symmetric, surreal look | side (left|right) | 2s |
 | `/wipe-compare` | Before/after: a white divider sweeps across with the new look on one side, labels on top | look (after: ink|mono|sunset|blueprint, default ink), text (labels with |, default BEFORE|AFTER) | 2.6s |
+| `/ascii-cam` | The whole shot is redrawn as glowing text characters on black, like a terminal camera | color (hex, default green; 'src' keeps the video colours), cell (px at 1080, default 14) | 2s |
+| `/riso-print` | Two-ink risograph print: pink and blue halftone dots, slightly off-register, on grainy paper | ink1 (hex, default pink), ink2 (hex, default blue), dots (px at 1080, default 9) | 2s |
+| `/banknote` | Line-engraving like a currency note: wavy ink lines shade you, cream paper, ornate border and title | text (title, default ONE CLIP), value (corner number, default 1), ink (hex, default dark green) | 2s |
+| `/retro-game` | You enter an 8-bit game: pixelated shot, chunky colours, ground blocks, spinning coins and a score | text (score label, default SCORE), block (px at 1080, default 9) | 3s |
+| `/color-pick` | An eyedropper taps a spot, then the whole frame floods with that colour from the tap point, with a hex swatch | color (hex to force; default the colour under the tap), x, y (tap point 0-1, default 0.5, 0.55) | 2.5s |
+| `/film-strip` | A contact sheet of your clip on film: nine frames from the last seconds, one circled in red, two crossed out | pick (which frame is circled 1-9, default 5) | 3s |
 
 ## Overlays
 
@@ -72,6 +79,10 @@ Type them as `/name time text` (see SKILL.md). By ameetbuilds: ameetpandey.com.
 | `/toggles` | An iPhone-style settings card flips its switches on, one row at a time | text (rows with |), ticks (effect seconds with |), y (0-1 top, default 0.05), color (on hex, default green) | 3s |
 | `/bento` | Frosted glass bento tiles land under your chin: a donut chart, a big KPI and a mini bar chart | donut (e.g. 29%::Retention), kpi (e.g. 672K::Views), bars (e.g. 197|140|124::Top reels), y (0-1, default 0.7) | 3s |
 | `/step-dots` | A step tracker at the top: numbered dots joined by a line, the current step lights up | step (current, default 2), total (default 4), text (label, e.g. STEP 02), y (0-1, default 0.05) | 3s |
+| `/sticker-drop` | Word stickers drop in from the top, bounce and pile up around you at different angles | text (words with |) | 3s |
+| `/uninstall-bar` | An 'Uninstalling' card fills its progress bar while the whole frame breaks into pixels and colour glitches | text (what is uninstalling, default editing apps), y (0-1, default 0.08) | 2s |
+| `/unlock-badge` | A game-style 'achievement unlocked' toast slides down with a gold trophy and sparkles | text (default New skill unlocked), sub (small caps line, default ACHIEVEMENT UNLOCKED), y (0-1, default 0.06) | 2.5s |
+| `/prompt-box` | A chat prompt bar types your command while the room behind you blurs; the send button pulses when done | text (the prompt, default /effects make me pop), y (0-1, default 0.06) | 3s |
 
 ## Transitions
 
@@ -121,3 +132,7 @@ Type them as `/name time text` (see SKILL.md). By ameetbuilds: ameetpandey.com.
 | `/ray-burst` | The room goes dark, golden rays burst from behind your head, a gold word shines above with sparkles | text (default 42), color (hex, default gold) | 3s |
 | `/led-board` | The lights drop and an LED dot-matrix sign types itself out behind you | text (lines with |, default NO|EDITOR), color (hex, default amber), y (0-1, default 0.16) | 3s |
 | `/news-match` | Newspaper pages cut fast behind you while one word stays locked in a red box | text (the word, default BUILD), color (box hex, default red), y (0-1, default 0.18) | 2.5s |
+| `/scope-screen` | Your room turns into a dark green CRT grid and a glowing graph line draws up behind you | text (value label, default +128%), color (hex, default phosphor green) | 3s |
+| `/frame-pop` | Cream paper page, your shot sits in a photo frame and your head breaks out over its top edge | text (caption under the frame, default made in one clip), color (paper hex) | 3s |
+| `/pastel-pop` | Your room becomes a soft pastel backdrop with a giant word behind you; you get a light, airy grade | text (default PASTEL), color (backdrop hex, default lavender) | 3s |
+| `/sketch-board` | Your room becomes a whiteboard and a hand-drawn flow (boxes and arrows) sketches itself behind you | text (box labels with |, default RAW CLIP|CLAUDE|REEL) | 3.5s |

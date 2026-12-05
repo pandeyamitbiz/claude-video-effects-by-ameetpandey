@@ -1,6 +1,6 @@
 ---
 name: ameetfx
-description: ameetbuilds video effects for talking-head reels (94 effects). Use when the user gives a video and asks for effects, or types commands like "/zoom 0:02 /word-behind 0:03 SHIP".
+description: ameetbuilds video effects for talking-head reels (109 effects). Use when the user gives a video and asks for effects, or types commands like "/zoom 0:02 /word-behind 0:03 SHIP".
 ---
 
 # ameetfx by ameetbuilds
