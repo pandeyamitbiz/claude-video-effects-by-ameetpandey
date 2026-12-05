@@ -1188,3 +1188,4 @@ def neon_word(img, t, d, o, ctx):
 
 
 from . import effects_more  # noqa: E402,F401  (registers batch 5)
+from . import effects_extra  # noqa: E402,F401  (registers batch 6)

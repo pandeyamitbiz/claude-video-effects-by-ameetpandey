@@ -35,7 +35,9 @@ def resolve(name: str) -> str:
     n = name.lower().strip().lstrip("/")
     n = ALIASES.get(n, n)
     if n in REGISTRY and not n.startswith("_"): return n
-    close = [k for k in REGISTRY if not k.startswith("_") and (n in k or k in n)]
+    import difflib
+    names = [k for k in REGISTRY if not k.startswith("_")] + list(ALIASES)
+    close = [ALIASES.get(c, c) for c in difflib.get_close_matches(n, names, 1, 0.6)]
     raise ValueError(f"unknown effect /{name}" + (f" (did you mean /{close[0]}?)" if close else "") +
                      ". See: python fx.py --list")
 
